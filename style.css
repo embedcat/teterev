@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(160deg, #5b3cf4, #9b3cf4);
+  color: #fff;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.letter-label {
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  opacity: 0.75;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+.letter {
+  font-size: clamp(4rem, 22vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.word {
+  font-size: clamp(2rem, 9vw, 4rem);
+  font-weight: 700;
+  word-break: break-word;
+}
+
+#next {
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 1.25rem;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#next:active {
+  background: rgba(255, 255, 255, 0.28);
+}

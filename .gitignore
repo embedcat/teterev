@@ -1,0 +1,16 @@
+# Third-party source dictionaries — large, regenerable downloads.
+# See tools/build-dictionary.js for fetch commands.
+tools/source-nouns.csv
+tools/source-common-nouns.txt
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Just in case local tooling ever shows up
+node_modules/

@@ -1,0 +1,63 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository.
+
+## What this is
+
+"Типа тетеревятник" — an offline party word game (PWA). One device is passed
+around; the screen shows a random noun and a random letter, and the current
+player must explain the word using only words that start with that letter.
+No accounts, no backend, no build step. See [PLAN.md](PLAN.md) for the full
+design rationale and rejected alternatives.
+
+## Running it
+
+There is no build step and no package.json — it's static HTML/CSS/JS served
+as-is. Serve the repo root with any static file server, e.g.:
+
+```
+npx http-server -p 8080 -c-1
+```
+
+(`.claude/launch.json` already configures this for the browser-preview tool.)
+
+There is no lint or test suite in this project.
+
+## Architecture
+
+- `index.html` / `style.css` / `app.js` — the entire game. `app.js` loads
+  `words.json` once, shuffles it (Fisher–Yates), and walks through it
+  sequentially, reshuffling when exhausted. Advancing (tap anywhere or the
+  "Дальше" button) is the *same* action as skipping — there's no separate
+  correct/skip state, no score, no timer, by design.
+- Letter selection lives in `pickLetter()` in `app.js`: picked from
+  `ALPHABET` (all Russian letters except Ъ, Ь, Ы — no words start with
+  those), and re-rolled if it matches the word's own first letter.
+- `sw.js` is a cache-first service worker. **When you change any cached
+  asset (html/css/js/words.json/icons), bump `CACHE_NAME`** — otherwise
+  browsers keep serving the stale cached version and changes appear not to
+  take effect. During dev, the fix is to unregister the service worker and
+  clear `caches` from devtools/console.
+
+## Dictionary pipeline (`tools/`)
+
+`words.json` is generated, not hand-written, by cross-referencing two
+independent source dictionaries. Those two source files are gitignored
+(large third-party downloads, not authored content) — fetch commands are in
+the header comment of `tools/build-dictionary.js`. Once present, regenerate
+`words.json` with:
+
+```
+node tools/build-dictionary.js tools/source-nouns.csv tools/source-common-nouns.txt words.json
+```
+
+- `tools/source-nouns.csv` (from Badestrand/russian-dictionary) supplies
+  frequency ordering — it's roughly most-common-first.
+- `tools/source-common-nouns.txt` (from Harrix/Russian-Nouns, derived from
+  Efremova's dictionary) is used purely as a validity filter: a word only
+  survives if it also appears here. This is what keeps proper
+  nouns/toponyms/abbreviations (e.g. "россия", "ссср") out, since that list
+  doesn't contain them.
+- A word must appear in **both** lists to make it into `words.json`. Tuning
+  knobs (blacklist, length bounds, target count) are constants at the top of
+  `tools/build-dictionary.js`.

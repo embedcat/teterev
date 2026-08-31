@@ -1,0 +1,17 @@
+{
+  "name": "Типа тетеревятник",
+  "short_name": "Тетеревятник",
+  "description": "Игра для компании: объясни слово, используя только слова на заданную букву",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5b3cf4",
+  "theme_color": "#5b3cf4",
+  "orientation": "portrait",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
