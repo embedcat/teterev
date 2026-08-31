@@ -61,3 +61,11 @@ node tools/build-dictionary.js tools/source-nouns.csv tools/source-common-nouns.
 - A word must appear in **both** lists to make it into `words.json`. Tuning
   knobs (blacklist, length bounds, target count) are constants at the top of
   `tools/build-dictionary.js`.
+
+## Deployment
+
+`deploy/nginx.conf.template` is the nginx site config for the Debian
+production host (Certbot-managed HTTPS, static files only, no backend). It
+has its own setup instructions in its header comment. Note it deliberately
+sets `Cache-Control: no-cache` on `sw.js`/`manifest.json`/`*.html` — combine
+that with the `CACHE_NAME`-bump reminder above when shipping a change.
