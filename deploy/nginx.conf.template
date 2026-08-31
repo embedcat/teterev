@@ -2,8 +2,8 @@
 #
 # Setup on the Debian box:
 #   1. Replace YOUR_DOMAIN below with the real domain/subdomain.
-#   2. sudo cp deploy/nginx.conf.template /etc/nginx/sites-available/tetrev
-#      sudo ln -s /etc/nginx/sites-available/tetrev /etc/nginx/sites-enabled/
+#   2. sudo cp deploy/nginx.conf.template /etc/nginx/sites-available/teterev
+#      sudo ln -s /etc/nginx/sites-available/teterev /etc/nginx/sites-enabled/
 #   3. sudo nginx -t && sudo systemctl reload nginx
 #   4. sudo certbot --nginx -d YOUR_DOMAIN
 #      (certbot rewrites this file in place to add the ssl_certificate lines
@@ -16,14 +16,14 @@
 #
 #   rsync -av --exclude='.git' --exclude='tools' --exclude='*.md' \
 #     --exclude='.claude' --exclude='.gitignore' \
-#     ./ user@server:/var/www/tetrev/
+#     ./ user@server:/var/www/teterev/
 
 server {
     listen 80;
     listen [::]:80;
     server_name YOUR_DOMAIN;
 
-    root /var/www/tetrev;
+    root /var/www/teterev;
     index index.html;
 
     gzip on;
@@ -52,8 +52,12 @@ server {
     # Everything else (css/js/json/icons) can be cached — the service
     # worker's own cache-first strategy is what actually matters for repeat
     # visits, this is just a sane default for the plain HTTP layer.
+    #
+    # $uri/ is required so that a directory request (e.g. "/") falls through
+    # to the `index` directive and serves index.html, instead of going
+    # straight to =404 — try_files only checks *files* on a bare $uri.
     location / {
         add_header Cache-Control "public, max-age=3600";
-        try_files $uri =404;
+        try_files $uri $uri/ =404;
     }
 }
