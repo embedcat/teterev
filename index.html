@@ -12,11 +12,69 @@
 </head>
 <body>
 <main id="screen">
-  <div id="word" class="word"></div>
-  <div class="letter-label">на букву</div>
-  <div id="letter" class="letter"></div>
+  <button id="settings-toggle" type="button" aria-label="Настройки">⚙</button>
+  <div id="single-view" class="view">
+    <div id="word" class="word"></div>
+    <div class="letter-label">на букву</div>
+    <div id="letter" class="letter"></div>
+    <div class="reveal-hint">Зажмите, чтобы посмотреть</div>
+  </div>
+  <div id="choice-view" class="view choice-view" hidden>
+    <div class="choice-card" id="choice-0">
+      <div class="word choice-word"></div>
+      <div class="letter-label">на букву</div>
+      <div class="letter choice-letter"></div>
+      <div class="reveal-hint">Зажмите, чтобы посмотреть</div>
+    </div>
+    <div class="choice-or">или</div>
+    <div class="choice-card" id="choice-1">
+      <div class="word choice-word"></div>
+      <div class="letter-label">на букву</div>
+      <div class="letter choice-letter"></div>
+      <div class="reveal-hint">Зажмите, чтобы посмотреть</div>
+    </div>
+  </div>
 </main>
 <button id="next" type="button">Дальше →</button>
+
+<div id="settings-overlay" class="settings-overlay" hidden>
+  <div id="settings-backdrop" class="settings-backdrop"></div>
+  <div class="settings-panel">
+    <h2>Настройки</h2>
+
+    <label class="settings-row">
+      <span>Словарь</span>
+      <select id="setting-dictionary">
+        <option value="default">Стандартный</option>
+      </select>
+    </label>
+
+    <fieldset class="settings-row settings-fieldset">
+      <legend>Буквы</legend>
+      <label class="settings-radio">
+        <input type="radio" name="letters" value="classic">
+        Классический
+      </label>
+      <label class="settings-radio">
+        <input type="radio" name="letters" value="all">
+        Все буквы
+      </label>
+    </fieldset>
+
+    <label class="settings-row settings-checkbox">
+      <input type="checkbox" id="setting-two-words">
+      Предлагать 2 слова на выбор
+    </label>
+
+    <label class="settings-row settings-checkbox">
+      <input type="checkbox" id="setting-hide-task">
+      Скрывать задание (зажать, чтобы посмотреть)
+    </label>
+
+    <button type="button" id="settings-close">Готово</button>
+  </div>
+</div>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>

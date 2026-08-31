@@ -27,12 +27,29 @@ There is no lint or test suite in this project.
 
 - `index.html` / `style.css` / `app.js` — the entire game. `app.js` loads
   `words.json` once, shuffles it (Fisher–Yates), and walks through it
-  sequentially, reshuffling when exhausted. Advancing (tap anywhere or the
+  sequentially, reshuffling when exhausted. Advancing (tap anywhere, or the
   "Дальше" button) is the *same* action as skipping — there's no separate
-  correct/skip state, no score, no timer, by design.
-- Letter selection lives in `pickLetter()` in `app.js`: picked from
-  `ALPHABET` (all Russian letters except Ъ, Ь, Ы — no words start with
-  those), and re-rolled if it matches the word's own first letter.
+  correct/skip state, no score, no timer, by design. Tap-to-advance on the
+  background is disabled when the "hide task" setting is on (see below) —
+  then "Дальше" is the only way to advance.
+- Letter selection lives in `pickLetter(word, alphabet)` in `app.js`: picked
+  from either `ALPHABET_CLASSIC` (a fixed easy-letter set, `ПОРСТКВМЗДНЛ`) or
+  `ALPHABET_ALL` (all Russian letters except Ъ, Ь, Ы — no words start with
+  those), re-rolled if it matches the word's own first letter.
+- Settings (dictionary placeholder, letter set, "2 words to choose from",
+  "hide task") live in `localStorage['teterev:settings']`, read/written by
+  `loadSettings()`/`saveSettings()` in `app.js`; the settings panel applies
+  changes immediately, no save button. When "2 words" is on, `app.js` runs
+  a small `single`/`choice` render state machine instead of drawing one word
+  at a time — see `renderSingle`/`renderChoice`/`advance` in `app.js`.
+- "Hide task" blurs `.word`/`.letter` (via a `blurred` class on the
+  container, applied fresh by `renderSingle`/`renderChoice` on every new
+  word) and reveals them only while the container is pressed
+  (`makeRevealable()` wires `pointerdown`/`pointerup`/`pointerleave`/
+  `pointercancel`). In choice mode each `.choice-card` is revealable
+  independently. The hint text is a plain sibling `.reveal-hint` element
+  (not a `::after` pseudo-element) — a pseudo-element would inherit the
+  parent's blur/`color: transparent`, making the hint itself invisible.
 - `sw.js` is a cache-first service worker. **When you change any cached
   asset (html/css/js/words.json/icons), bump `CACHE_NAME`** — otherwise
   browsers keep serving the stale cached version and changes appear not to
