@@ -1,3 +1,5 @@
+const APP_VERSION = '1.0';
+
 const ALPHABET_ALL = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const ALPHABET_CLASSIC = 'ПОРСТКВМЗДНЛ'.split('');
 
@@ -20,6 +22,9 @@ const settingDictionaryEl = document.getElementById('setting-dictionary');
 const settingTwoWordsEl = document.getElementById('setting-two-words');
 const settingHideTaskEl = document.getElementById('setting-hide-task');
 const settingLetterEls = document.querySelectorAll('input[name="letters"]');
+const appVersionEl = document.getElementById('app-version');
+
+if (appVersionEl) appVersionEl.textContent = `v${APP_VERSION}`;
 
 let settings = loadSettings();
 

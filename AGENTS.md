@@ -58,6 +58,16 @@ There is no lint or test suite in this project.
   browsers keep serving the stale cached version and changes appear not to
   take effect. During dev, the fix is to unregister the service worker and
   clear `caches` from devtools/console.
+- `APP_VERSION` in `app.js` is the classic `MAJOR.MINOR` version shown
+  (unobtrusively, in the settings panel footer via `#app-version`) to the
+  player. It's bumped by hand, not derived from git. **Bump the minor number
+  with any user-visible change you ship** (alongside the `CACHE_NAME` bump
+  above, since most such changes touch a cached asset). **Proactively suggest
+  bumping the major number** (and resetting minor to 0) when a change is a
+  significant milestone or breaking change in how the game works — e.g. a
+  new game mode, a redesigned core loop, dropping/replacing a settings
+  option — rather than doing it silently; let the user decide since "major"
+  is a judgment call.
 
 ## Dictionary pipeline (`tools/`)
 

@@ -258,3 +258,9 @@ body {
 #settings-close:active {
   background: rgba(255, 255, 255, 0.35);
 }
+
+.settings-version {
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.4;
+}
