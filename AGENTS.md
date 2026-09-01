@@ -86,3 +86,11 @@ production host (Certbot-managed HTTPS, static files only, no backend). It
 has its own setup instructions in its header comment. Note it deliberately
 sets `Cache-Control: no-cache` on `sw.js`/`manifest.json`/`*.html` — combine
 that with the `CACHE_NAME`-bump reminder above when shipping a change.
+
+Deploys are automated: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
+rsyncs the static files (same exclude list as above — no `.git`, `tools`,
+`*.md`, `.claude`, `deploy`, `.github`) to the server on every push to
+`master`. It needs these repo secrets: `DEPLOY_HOST`, `DEPLOY_USER`,
+`DEPLOY_SSH_KEY` (private key whose public half is in the server's
+`authorized_keys`), and optionally `DEPLOY_PORT`/`DEPLOY_PATH` (default
+`22`/`/var/www/teterev`).
