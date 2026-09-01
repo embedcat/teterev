@@ -55,12 +55,13 @@ function shuffle(arr) {
   return a;
 }
 
-function pickLetter(word, alphabet) {
+function pickLetter(word, alphabet, exclude = []) {
   const firstLetter = word[0].toUpperCase();
+  const avoid = new Set([firstLetter, ...exclude]);
   let letter;
   do {
     letter = alphabet[Math.floor(Math.random() * alphabet.length)];
-  } while (letter === firstLetter);
+  } while (avoid.has(letter));
   return letter;
 }
 
@@ -82,10 +83,13 @@ function renderSingle(word, letter) {
 
 function renderChoice() {
   const alphabet = currentAlphabet();
+  const pickedLetters = [];
   [drawWord(), drawWord()].forEach((word, i) => {
+    const letter = pickLetter(word, alphabet, pickedLetters);
+    pickedLetters.push(letter);
     const card = choiceCardEls[i];
     card.querySelector('.choice-word').textContent = word;
-    card.querySelector('.choice-letter').textContent = pickLetter(word, alphabet);
+    card.querySelector('.choice-letter').textContent = letter;
     card.classList.toggle('blurred', settings.hideTask);
   });
   singleViewEl.hidden = true;
