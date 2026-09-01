@@ -18,6 +18,26 @@ body {
   -webkit-user-select: none;
 }
 
+#app-header {
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(1.75rem + env(safe-area-inset-top)) 3.5rem 0.5rem;
+}
+
+#app-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 8vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+  opacity: 0.92;
+}
+
 #screen {
   flex: 1;
   position: relative;
@@ -42,7 +62,7 @@ body {
 
 #settings-toggle {
   position: absolute;
-  top: calc(0.75rem + env(safe-area-inset-top));
+  top: calc(1.5rem + env(safe-area-inset-top));
   right: 0.75rem;
   width: 2.75rem;
   height: 2.75rem;

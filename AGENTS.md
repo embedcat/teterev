@@ -4,7 +4,10 @@ Guidance for AI coding agents working in this repository.
 
 ## What this is
 
-"Типа тетеревятник" — an offline party word game (PWA). One device is passed
+"Типа тетеревятник" — that's the game's actual title, used verbatim in
+`<title>` and the in-app header (`#app-title` in `index.html`); don't shorten
+it to "Тетеревятник" in UI copy. It's an offline party word game (PWA). One
+device is passed
 around; the screen shows a random noun and a random letter, and the current
 player must explain the word using only words that start with that letter.
 No accounts, no backend, no build step. See [PLAN.md](PLAN.md) for the full
