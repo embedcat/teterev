@@ -1,10 +1,10 @@
 const APP_VERSION = '1.0';
 
-const ALPHABET_ALL = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
-const ALPHABET_CLASSIC = 'ПОРСТКВМЗДНЛ'.split('');
+const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
+const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
 
 const SETTINGS_KEY = 'teterev:settings';
-const DEFAULT_SETTINGS = { dictionary: 'default', letters: 'classic', twoWords: false, hideTask: false };
+const DEFAULT_SETTINGS = { dictionary: 'default', letterSet: 'classic', twoWords: false, hideTask: false };
 
 const wordEl = document.getElementById('word');
 const letterEl = document.getElementById('letter');
@@ -21,7 +21,7 @@ const settingsCloseBtn = document.getElementById('settings-close');
 const settingDictionaryEl = document.getElementById('setting-dictionary');
 const settingTwoWordsEl = document.getElementById('setting-two-words');
 const settingHideTaskEl = document.getElementById('setting-hide-task');
-const settingLetterEls = document.querySelectorAll('input[name="letters"]');
+const settingLetterSetEls = document.querySelectorAll('input[name="letterSet"]');
 const appVersionEl = document.getElementById('app-version');
 
 if (appVersionEl) appVersionEl.textContent = `v${APP_VERSION}`;
@@ -47,8 +47,8 @@ function saveSettings(patch) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
-function currentAlphabet() {
-  return settings.letters === 'all' ? ALPHABET_ALL : ALPHABET_CLASSIC;
+function currentLetterSet() {
+  return settings.letterSet === 'complex' ? LETTER_SET_COMPLEX : LETTER_SET_CLASSIC;
 }
 
 function shuffle(arr) {
@@ -60,12 +60,12 @@ function shuffle(arr) {
   return a;
 }
 
-function pickLetter(word, alphabet, exclude = []) {
+function pickLetter(word, letterSet, exclude = []) {
   const firstLetter = word[0].toUpperCase();
   const avoid = new Set([firstLetter, ...exclude]);
   let letter;
   do {
-    letter = alphabet[Math.floor(Math.random() * alphabet.length)];
+    letter = letterSet[Math.floor(Math.random() * letterSet.length)];
   } while (avoid.has(letter));
   return letter;
 }
@@ -87,10 +87,10 @@ function renderSingle(word, letter) {
 }
 
 function renderChoice() {
-  const alphabet = currentAlphabet();
+  const letterSet = currentLetterSet();
   const pickedLetters = [];
   [drawWord(), drawWord()].forEach((word, i) => {
-    const letter = pickLetter(word, alphabet, pickedLetters);
+    const letter = pickLetter(word, letterSet, pickedLetters);
     pickedLetters.push(letter);
     const card = choiceCardEls[i];
     card.querySelector('.choice-word').textContent = word;
@@ -119,7 +119,7 @@ function advance() {
     renderChoice();
   } else {
     const word = drawWord();
-    renderSingle(word, pickLetter(word, currentAlphabet()));
+    renderSingle(word, pickLetter(word, currentLetterSet()));
   }
 }
 
@@ -127,8 +127,8 @@ function openSettings() {
   settingDictionaryEl.value = settings.dictionary;
   settingTwoWordsEl.checked = settings.twoWords;
   settingHideTaskEl.checked = settings.hideTask;
-  settingLetterEls.forEach((el) => {
-    el.checked = el.value === settings.letters;
+  settingLetterSetEls.forEach((el) => {
+    el.checked = el.value === settings.letterSet;
   });
   settingsOverlayEl.hidden = false;
 }
@@ -178,9 +178,9 @@ settingHideTaskEl.addEventListener('change', (e) => {
   saveSettings({ hideTask: e.target.checked });
 });
 
-settingLetterEls.forEach((el) => {
+settingLetterSetEls.forEach((el) => {
   el.addEventListener('change', (e) => {
-    if (e.target.checked) saveSettings({ letters: e.target.value });
+    if (e.target.checked) saveSettings({ letterSet: e.target.value });
   });
 });
 
