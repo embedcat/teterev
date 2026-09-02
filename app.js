@@ -1,4 +1,4 @@
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 
 const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
@@ -22,7 +22,6 @@ const rulesToggleBtn = document.getElementById('rules-toggle');
 const rulesOverlayEl = document.getElementById('rules-overlay');
 const rulesBackdropEl = document.getElementById('rules-backdrop');
 const rulesCloseBtn = document.getElementById('rules-close');
-const settingDictionaryEl = document.getElementById('setting-dictionary');
 const settingTwoWordsEl = document.getElementById('setting-two-words');
 const settingHideTaskEl = document.getElementById('setting-hide-task');
 const settingLetterSetEls = document.querySelectorAll('input[name="letterSet"]');
@@ -128,7 +127,6 @@ function advance() {
 }
 
 function openSettings() {
-  settingDictionaryEl.value = settings.dictionary;
   settingTwoWordsEl.checked = settings.twoWords;
   settingHideTaskEl.checked = settings.hideTask;
   settingLetterSetEls.forEach((el) => {
@@ -189,10 +187,6 @@ rulesCloseBtn.addEventListener('click', (e) => {
 });
 
 rulesBackdropEl.addEventListener('click', closeRules);
-
-settingDictionaryEl.addEventListener('change', (e) => {
-  saveSettings({ dictionary: e.target.value });
-});
 
 settingTwoWordsEl.addEventListener('change', (e) => {
   saveSettings({ twoWords: e.target.checked });
