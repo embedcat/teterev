@@ -38,6 +38,50 @@ body {
   opacity: 0.92;
 }
 
+.install-banner {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+  cursor: default;
+}
+
+.install-banner span {
+  flex: 1;
+}
+
+#install-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#install-btn:active {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+#install-dismiss {
+  border: none;
+  background: none;
+  color: #fff;
+  opacity: 0.7;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.25rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 #screen {
   flex: 1;
   position: relative;

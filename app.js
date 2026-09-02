@@ -1,9 +1,10 @@
-const APP_VERSION = '1.5';
+const APP_VERSION = '1.6';
 
 const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
 
 const SETTINGS_KEY = 'teterev:settings';
+const INSTALL_DISMISS_KEY = 'teterev:installDismissed';
 const DEFAULT_SETTINGS = { dictionary: 'default', letterSet: 'classic', twoWords: false, hideTask: false };
 
 const wordEl = document.getElementById('word');
@@ -26,6 +27,11 @@ const settingTwoWordsEl = document.getElementById('setting-two-words');
 const settingHideTaskEl = document.getElementById('setting-hide-task');
 const settingLetterSetEls = document.querySelectorAll('input[name="letterSet"]');
 const appVersionEl = document.getElementById('app-version');
+
+const installBannerEl = document.getElementById('install-banner');
+const installTextEl = document.getElementById('install-text');
+const installBtn = document.getElementById('install-btn');
+const installDismissBtn = document.getElementById('install-dismiss');
 
 if (appVersionEl) appVersionEl.textContent = `v${APP_VERSION}`;
 
@@ -203,6 +209,59 @@ settingLetterSetEls.forEach((el) => {
 });
 
 init();
+
+function isAppInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+
+let deferredInstallPrompt = null;
+
+function showInstallBanner(mode) {
+  if (localStorage.getItem(INSTALL_DISMISS_KEY)) return;
+  installTextEl.textContent = mode === 'ios'
+    ? 'Установите приложение: «Поделиться» → «На экран «Домой»»'
+    : 'Установите приложение — работает без интернета';
+  installBtn.hidden = mode === 'ios';
+  installBannerEl.hidden = false;
+}
+
+function hideInstallBanner() {
+  installBannerEl.hidden = true;
+}
+
+if (!isAppInstalled()) {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    showInstallBanner('android');
+  });
+
+  if (isIOS()) {
+    showInstallBanner('ios');
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  localStorage.setItem(INSTALL_DISMISS_KEY, '1');
+  hideInstallBanner();
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  hideInstallBanner();
+});
+
+installDismissBtn.addEventListener('click', () => {
+  localStorage.setItem(INSTALL_DISMISS_KEY, '1');
+  hideInstallBanner();
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
