@@ -165,32 +165,17 @@ screenEl.addEventListener('click', () => {
   if (!settings.hideTask) advance();
 });
 
-nextBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  advance();
-});
+nextBtn.addEventListener('click', advance);
 
-settingsToggleBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  openSettings();
-});
+settingsToggleBtn.addEventListener('click', openSettings);
 
-settingsCloseBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  closeSettings();
-});
+settingsCloseBtn.addEventListener('click', closeSettings);
 
 settingsBackdropEl.addEventListener('click', closeSettings);
 
-rulesToggleBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  openRules();
-});
+rulesToggleBtn.addEventListener('click', openRules);
 
-rulesCloseBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  closeRules();
-});
+rulesCloseBtn.addEventListener('click', closeRules);
 
 rulesBackdropEl.addEventListener('click', closeRules);
 

@@ -1,4 +1,7 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
 [hidden] { display: none !important; }
 
@@ -16,6 +19,14 @@ body {
   overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+button {
+  border: none;
+  background: none;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 #app-header {
@@ -54,16 +65,12 @@ body {
 }
 
 #install-btn {
-  border: none;
   background: rgba(255, 255, 255, 0.25);
-  color: #fff;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.5rem 0.9rem;
   border-radius: 0.5rem;
-  cursor: pointer;
   white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
 }
 
 #install-btn:active {
@@ -71,15 +78,10 @@ body {
 }
 
 #install-dismiss {
-  border: none;
-  background: none;
-  color: #fff;
   opacity: 0.7;
   font-size: 1.2rem;
   line-height: 1;
   padding: 0.25rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 #screen {
@@ -101,7 +103,6 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .header-btn {
@@ -109,14 +110,10 @@ body {
   top: calc(1.5rem + env(safe-area-inset-top));
   width: 2.75rem;
   height: 2.75rem;
-  border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
-  color: #fff;
   font-size: 1.4rem;
   line-height: 1;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .header-btn:active {
@@ -153,15 +150,11 @@ body {
 }
 
 #next {
-  border: none;
   background: rgba(255, 255, 255, 0.15);
-  color: #fff;
   font-size: 1.3rem;
   font-weight: 600;
   padding: 1.25rem;
   padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 #next:active {
@@ -180,7 +173,6 @@ body {
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.08);
   padding: 1.5rem 1rem;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .choice-or {
@@ -296,15 +288,11 @@ body {
 }
 
 .panel-close {
-  border: none;
   background: rgba(255, 255, 255, 0.2);
-  color: #fff;
   font-size: 1.1rem;
   font-weight: 600;
   padding: 0.75rem;
   border-radius: 0.5rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .panel-close:active {
