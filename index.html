@@ -12,8 +12,9 @@
 </head>
 <body>
 <header id="app-header">
+  <button id="rules-toggle" class="header-btn" type="button" aria-label="Правила">?</button>
   <h1 id="app-title">Типа<br>тетеревятник</h1>
-  <button id="settings-toggle" type="button" aria-label="Настройки">⚙</button>
+  <button id="settings-toggle" class="header-btn" type="button" aria-label="Настройки">⚙</button>
 </header>
 <main id="screen">
   <div id="single-view" class="view">
@@ -74,9 +75,38 @@
       Скрывать задание (зажать, чтобы посмотреть)
     </label>
 
-    <button type="button" id="settings-close">Готово</button>
+    <button type="button" id="settings-close" class="panel-close">Готово</button>
 
     <div id="app-version" class="settings-version"></div>
+  </div>
+</div>
+
+<div id="rules-overlay" class="settings-overlay" hidden>
+  <div id="rules-backdrop" class="settings-backdrop"></div>
+  <div class="settings-panel rules-panel">
+    <h2>Правила</h2>
+
+    <div class="rules-text">
+      <p>На экране — слово и буква. Объясните слово так, чтобы остальные его угадали, используя только слова, начинающиеся на показанную букву. Нельзя использовать однокоренные слова.</p>
+
+      <h3>Настройки</h3>
+      <ul>
+        <li><strong>Словарь</strong> — из какого набора слов брать задания.</li>
+        <li><strong>Набор букв</strong> — «Классический» использует только простые для объяснения буквы; «Усложнённый» — все буквы русского алфавита (кроме Ё, Й, Ъ, Ь, Ы). Буква никогда не совпадает с первой буквой самого слова.</li>
+        <li><strong>Предлагать 2 слова на выбор</strong> — вместо одной пары показываются сразу две; объясняющий выбирает, какую пару объяснять.</li>
+        <li><strong>Скрывать задание</strong> — слово и буква размыты и открываются, только пока экран (или карточка) зажаты пальцем.</li>
+      </ul>
+
+      <h3>Установка на телефон</h3>
+      <p>Приложение установится как обычная иконка на экране, откроется без адресной строки браузера и будет работать даже без интернета.</p>
+      <ul>
+        <li><strong>Android, Chrome</strong> — меню (⋮) → «Установить приложение».</li>
+        <li><strong>iOS, Safari</strong> — кнопка «Поделиться» → «На экран «Домой»».</li>
+        <li><strong>Другие браузеры</strong> — в меню браузера ищите «Добавить на главный экран» или «Установить».</li>
+      </ul>
+    </div>
+
+    <button type="button" id="rules-close" class="panel-close">Готово</button>
   </div>
 </div>
 

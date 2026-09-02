@@ -60,10 +60,9 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-#settings-toggle {
+.header-btn {
   position: absolute;
   top: calc(1.5rem + env(safe-area-inset-top));
-  right: 0.75rem;
   width: 2.75rem;
   height: 2.75rem;
   border: none;
@@ -76,8 +75,17 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-#settings-toggle:active {
+.header-btn:active {
   background: rgba(255, 255, 255, 0.28);
+}
+
+#rules-toggle {
+  left: 0.75rem;
+  font-weight: 700;
+}
+
+#settings-toggle {
+  right: 0.75rem;
 }
 
 .letter-label {
@@ -243,7 +251,7 @@ body {
   align-items: center;
 }
 
-#settings-close {
+.panel-close {
   border: none;
   background: rgba(255, 255, 255, 0.2);
   color: #fff;
@@ -255,7 +263,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-#settings-close:active {
+.panel-close:active {
   background: rgba(255, 255, 255, 0.35);
 }
 
@@ -263,4 +271,31 @@ body {
   text-align: center;
   font-size: 0.75rem;
   opacity: 0.4;
+}
+
+.rules-panel {
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+.rules-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.rules-text p {
+  margin: 0 0 0.75rem;
+}
+
+.rules-text h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.rules-text ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }

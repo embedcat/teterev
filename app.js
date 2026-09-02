@@ -1,4 +1,4 @@
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.4';
 
 const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
@@ -18,6 +18,10 @@ const settingsToggleBtn = document.getElementById('settings-toggle');
 const settingsOverlayEl = document.getElementById('settings-overlay');
 const settingsBackdropEl = document.getElementById('settings-backdrop');
 const settingsCloseBtn = document.getElementById('settings-close');
+const rulesToggleBtn = document.getElementById('rules-toggle');
+const rulesOverlayEl = document.getElementById('rules-overlay');
+const rulesBackdropEl = document.getElementById('rules-backdrop');
+const rulesCloseBtn = document.getElementById('rules-close');
 const settingDictionaryEl = document.getElementById('setting-dictionary');
 const settingTwoWordsEl = document.getElementById('setting-two-words');
 const settingHideTaskEl = document.getElementById('setting-hide-task');
@@ -138,6 +142,14 @@ function closeSettings() {
   advance();
 }
 
+function openRules() {
+  rulesOverlayEl.hidden = false;
+}
+
+function closeRules() {
+  rulesOverlayEl.hidden = true;
+}
+
 async function init() {
   const res = await fetch('words.json');
   words = await res.json();
@@ -165,6 +177,18 @@ settingsCloseBtn.addEventListener('click', (e) => {
 });
 
 settingsBackdropEl.addEventListener('click', closeSettings);
+
+rulesToggleBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  openRules();
+});
+
+rulesCloseBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeRules();
+});
+
+rulesBackdropEl.addEventListener('click', closeRules);
 
 settingDictionaryEl.addEventListener('change', (e) => {
   saveSettings({ dictionary: e.target.value });
