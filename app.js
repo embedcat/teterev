@@ -1,4 +1,4 @@
-const APP_VERSION = '1.7';
+const APP_VERSION = '1.8';
 
 const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
@@ -7,7 +7,7 @@ const REVEAL_MS = 5000;
 
 const SETTINGS_KEY = 'teterev:settings';
 const INSTALL_DISMISS_KEY = 'teterev:installDismissed';
-const DEFAULT_SETTINGS = { dictionary: 'default', letterSet: 'classic', twoWords: false, hideTask: false };
+const DEFAULT_SETTINGS = { dictionary: 'default', letterSet: 'classic', twoWords: true, hideTask: true };
 
 const wordEl = document.getElementById('word');
 const letterEl = document.getElementById('letter');

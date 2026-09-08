@@ -27,6 +27,11 @@ five-second-to-explain party game. Don't "fix" one without asking first.
 - **Ъ, Ы, Ь are excluded from every letter set** because no Russian word
   starts with them; **Ё and Й are excluded** too, because the handful that do
   aren't enough to explain anything with.
+- **The default mode is "2 words to choose from" + "hide task"** — both are
+  on in `DEFAULT_SETTINGS`, so a fresh install opens on two blurred cards that
+  a tap reveals. Single-word / always-visible is the secondary path a player
+  opts into, not the baseline: when changing gameplay, get choice+concealed
+  right first.
 - **Words don't repeat until the dictionary runs out** — hence the shuffled
   queue walked in order, rather than an independent random pick per draw.
 - **"Hide task" guards against accidental over-the-shoulder glances**, not
