@@ -64,7 +64,11 @@ There is no lint or test suite in this project.
   "Дальше" button) is the *same* action as skipping — there's no separate
   correct/skip state (see Design intent above). Tap-to-advance is
   disabled when the "hide task" setting is on (see below) — a tap then
-  reveals/hides instead, and "Дальше" is the only way to advance.
+  reveals/hides instead, and "Дальше" is the only way to advance. Every new pair
+  replays a `card-enter` slide-in via `playEnter()`, which removes and re-adds
+  the `enter` class around a forced reflow — without that reflow the animation
+  only plays once. In choice mode `#choice-1` is delayed 80ms so the two cards
+  arrive in sequence.
 - Letter selection lives in `pickLetter(word, letterSet, exclude)` in
   `app.js`: drawn from either `LETTER_SET_CLASSIC` (a fixed subset of
   easy-to-explain letters) or `LETTER_SET_COMPLEX` (the alphabet minus Ё, Й,

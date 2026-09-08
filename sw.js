@@ -1,4 +1,4 @@
-const CACHE_NAME = 'teterevyatnik-v23';
+const CACHE_NAME = 'teterevyatnik-v24';
 const ASSETS = [
   './',
   'index.html',

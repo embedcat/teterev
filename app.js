@@ -1,4 +1,4 @@
-const APP_VERSION = '1.9';
+const APP_VERSION = '1.10';
 
 const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
@@ -144,6 +144,13 @@ function reveal() {
   revealTimeout = setTimeout(resetConcealment, REVEAL_MS);
 }
 
+function playEnter() {
+  const cards = currentCards();
+  cards.forEach((card) => card.classList.remove('enter'));
+  void screenEl.offsetWidth;
+  cards.forEach((card) => card.classList.add('enter'));
+}
+
 function advance() {
   if (settings.twoWords) {
     renderChoice();
@@ -152,6 +159,7 @@ function advance() {
     renderSingle(word, pickLetter(word, currentLetterSet()));
   }
   resetConcealment();
+  playEnter();
 }
 
 function openSettings() {
