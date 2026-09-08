@@ -118,7 +118,11 @@ node tools/build-dictionary.js tools/source-nouns.csv tools/source-common-nouns.
 ```
 
 - `tools/source-nouns.csv` (from Badestrand/russian-dictionary) supplies
-  frequency ordering — it's roughly most-common-first.
+  frequency ordering — it's roughly most-common-first. It also capitalizes the
+  `bare` form of proper nouns ("Украина", "Россия"), which the build checks
+  *before* lowercasing — that casing is the only reliable proper-noun marker,
+  since the Harrix list does contain a few archaic lowercase homonyms of
+  toponyms ("украина" = окраина, "берлин" = a kind of old carriage).
 - `tools/source-common-nouns.txt` (from Harrix/Russian-Nouns, derived from
   Efremova's dictionary) is used purely as a validity filter: a word only
   survives if it also appears here. This is what keeps proper

@@ -11,7 +11,8 @@
 //
 // A word only makes it into words.json if it appears in BOTH: Badestrand
 // gives us frequency order, Harrix confirms it's a genuine common noun (not
-// "россия", "наполеон"-the-emperor, "ссср", etc).
+// "россия", "ссср", etc). Harrix alone isn't enough, though — see the
+// HAS_UPPERCASE note below.
 //
 // The two source files are large third-party downloads, so they're
 // gitignored rather than committed. Fetch them with:
@@ -47,6 +48,14 @@ const TARGET_COUNT = 2500;
 
 const CYRILLIC_ONLY = /^[а-яё]+$/;
 
+// Badestrand capitalizes the `bare` form of proper nouns ("Украина", "Берлин",
+// "Россия", "СССР"), so casing is the source's own proper-noun marker. It has to
+// be checked BEFORE lowercasing, otherwise the signal is gone: the Harrix list
+// happens to contain archaic/obsolete lowercase homonyms of a few toponyms
+// ("украина" = окраина/borderland, "берлин" = a kind of old carriage), and a
+// lowercased "Украина" matches those and passes the common-noun filter.
+const HAS_UPPERCASE = /[А-ЯЁ]/;
+
 const commonNouns = new Set(
   fs.readFileSync(commonNounsPath, 'utf-8')
     .split('\n')
@@ -67,11 +76,13 @@ for (let i = 1; i < lines.length; i++) {
   const line = lines[i];
   if (!line) continue;
   const cols = line.split('\t');
-  const word = (cols[bareIdx] || '').trim().toLowerCase();
+  const bare = (cols[bareIdx] || '').trim();
+  const word = bare.toLowerCase();
   const deTranslation = cols[deIdx] || '';
 
   if (!word) continue;
   if (deTranslation.includes('Zeichensatzfehler')) continue; // corrupt source entry
+  if (HAS_UPPERCASE.test(bare)) continue; // capitalized in the source — a proper noun
   if (!CYRILLIC_ONLY.test(word)) continue;
   if (word.length < MIN_LENGTH || word.length > MAX_LENGTH) continue;
   if (BLACKLIST.has(word)) continue;
