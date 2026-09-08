@@ -1,7 +1,9 @@
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 
 const LETTER_SET_COMPLEX = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
 const LETTER_SET_CLASSIC = 'ВДЗКЛМНОПРСТ'.split('');
+
+const REVEAL_MS = 5000;
 
 const SETTINGS_KEY = 'teterev:settings';
 const INSTALL_DISMISS_KEY = 'teterev:installDismissed';
@@ -40,6 +42,7 @@ let settings = loadSettings();
 let words = [];
 let queue = [];
 let cursor = 0;
+let revealTimeout = null;
 
 function loadSettings() {
   try {
@@ -90,7 +93,6 @@ function drawWord() {
 function renderSingle(word, letter) {
   wordEl.textContent = word;
   letterEl.textContent = letter;
-  singleViewEl.classList.toggle('blurred', settings.hideTask);
   singleViewEl.hidden = false;
   choiceViewEl.hidden = true;
 }
@@ -104,24 +106,43 @@ function renderChoice() {
     const card = choiceCardEls[i];
     card.querySelector('.choice-word').textContent = word;
     card.querySelector('.choice-letter').textContent = letter;
-    card.classList.toggle('blurred', settings.hideTask);
   });
   singleViewEl.hidden = true;
   choiceViewEl.hidden = false;
 }
 
-function makeRevealable(el) {
-  const reveal = () => el.classList.remove('blurred');
-  const hide = () => {
-    if (settings.hideTask) el.classList.add('blurred');
-  };
-  el.addEventListener('pointerdown', reveal);
-  el.addEventListener('pointerup', hide);
-  el.addEventListener('pointerleave', hide);
-  el.addEventListener('pointercancel', hide);
+function currentCards() {
+  return settings.twoWords ? choiceCardEls : [singleViewEl];
 }
 
-[singleViewEl, ...choiceCardEls].forEach(makeRevealable);
+function resetTimerBar(card) {
+  const bar = card.querySelector('.reveal-timer');
+  bar.style.transition = 'none';
+  bar.style.transform = 'scaleX(1)';
+  return bar;
+}
+
+function resetConcealment() {
+  clearTimeout(revealTimeout);
+  revealTimeout = null;
+  screenEl.classList.toggle('conceal', settings.hideTask);
+  currentCards().forEach((card) => {
+    card.classList.toggle('blurred', settings.hideTask);
+    resetTimerBar(card);
+  });
+}
+
+function reveal() {
+  clearTimeout(revealTimeout);
+  currentCards().forEach((card) => {
+    card.classList.remove('blurred');
+    const bar = resetTimerBar(card);
+    void bar.offsetWidth;
+    bar.style.transition = `transform ${REVEAL_MS}ms linear`;
+    bar.style.transform = 'scaleX(0)';
+  });
+  revealTimeout = setTimeout(resetConcealment, REVEAL_MS);
+}
 
 function advance() {
   if (settings.twoWords) {
@@ -130,6 +151,7 @@ function advance() {
     const word = drawWord();
     renderSingle(word, pickLetter(word, currentLetterSet()));
   }
+  resetConcealment();
 }
 
 function openSettings() {
@@ -163,6 +185,8 @@ async function init() {
 
 screenEl.addEventListener('click', () => {
   if (!settings.hideTask) advance();
+  else if (revealTimeout) resetConcealment();
+  else reveal();
 });
 
 nextBtn.addEventListener('click', advance);
@@ -185,6 +209,7 @@ settingTwoWordsEl.addEventListener('change', (e) => {
 
 settingHideTaskEl.addEventListener('change', (e) => {
   saveSettings({ hideTask: e.target.checked });
+  resetConcealment();
 });
 
 settingLetterSetEls.forEach((el) => {

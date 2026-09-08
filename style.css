@@ -167,6 +167,8 @@ button {
 
 #single-view,
 .choice-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 28rem;
   border: 2px solid rgba(255, 255, 255, 0.25);
@@ -213,6 +215,25 @@ button {
 
 .blurred .reveal-hint {
   display: block;
+}
+
+.reveal-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.conceal .reveal-timer {
+  opacity: 1;
+}
+
+.conceal .blurred .reveal-timer {
+  opacity: 0;
 }
 
 .settings-overlay {

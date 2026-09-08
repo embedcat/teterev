@@ -12,7 +12,7 @@
 #
 # Deploying the app itself: rsync/scp the repo's static files (index.html,
 # style.css, app.js, sw.js, manifest.json, words.json, icon-*.png — NOT
-# PLAN.md/AGENTS.md/tools/.git) into the root below.
+# AGENTS.md/tools/.git) into the root below.
 #
 #   rsync -av --exclude='.git' --exclude='tools' --exclude='*.md' \
 #     --exclude='.claude' --exclude='.gitignore' \
